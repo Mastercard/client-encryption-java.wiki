@@ -1,0 +1,131 @@
+## Table of Contents
+- [Overview](#overview)
+- [Configurations](#configurations)
+    - [MDES Token Connect](#mdes-token-connect)
+    - [MDES Digital Enablement API](#mdes-digital-enablement-api)
+    - [Installment APIs for Financial and Non-Financial Institutions](#installment-apis-for-financial-and-non-financial-institutions)
+    - [Payment Account Management](#payment-account-management)
+    - [Payment Account Reference Inquiry](#payment-account-reference-inquiry)
+    - [Mastercard Pay-As-You-Go](#mastercard-pay-as-you-go)
+    - [Mastercard QR for Merchant Aggregators](#mastercard-qr-for-merchant-aggregators)
+    - [Enable Masterpass QR via Messenger](#enable-masterpass-qr-via-messenger)
+  
+## Overview <a name="overview"></a>
+Service configurations for the [Java zero dependency client encryption](https://github.com/Mastercard/client-encryption-java) library.
+
+## Configurations <a name="configurations"></a>
+
+### [MDES Token Connect](https://developer.mastercard.com/documentation/mdes-token-connect) <a name="mdes-token-connect"></a>
+
+```java
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+        .withEncryptionPath("$.pushFundingAccount.encryptedPayload.encryptedData", "$.pushFundingAccount.encryptedPayload")
+        .withEncryptionCertificate(encryptionCertificate)
+        .withOaepPaddingDigestAlgorithm("SHA-512")
+        .withEncryptedValueFieldName("encryptedData")
+        .withEncryptedKeyFieldName("encryptedKey")
+        .withIvFieldName("iv")
+        .withOaepPaddingDigestAlgorithmFieldName("oaepHashingAlgorithm")
+        .withEncryptionCertificateFingerprintFieldName("publicKeyFingerprint")
+        .withEncryptionCertificateFingerprint(encryptionCertificateFingerprint)
+        .withFieldValueEncoding(FieldLevelEncryptionConfig.FieldValueEncoding.HEX)
+        .build();
+```
+
+### [MDES  Digital Enablement API](https://developer.mastercard.com/documentation/mdes-digital-enablement-api) <a name="mdes-digital-enablement-api"></a>
+
+```java
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+        .withEncryptionPath("$.cardInfo.encryptedData", "$.cardInfo")
+        .withEncryptionPath("$.encryptedPayload.encryptedData", "$.encryptedPayload")
+        .withDecryptionPath("$.tokenDetail", "$.tokenDetail.encryptedData")
+        .withDecryptionPath("$.encryptedPayload", "$.encryptedPayload.encryptedData")
+        .withEncryptionCertificate(encryptionCertificate)
+        .withDecryptionKey(decryptionKey)
+        .withOaepPaddingDigestAlgorithm("SHA-512")
+        .withEncryptedValueFieldName("encryptedData")
+        .withEncryptedKeyFieldName("encryptedKey")
+        .withIvFieldName("iv")
+        .withOaepPaddingDigestAlgorithmFieldName("oaepHashingAlgorithm")
+        .withEncryptionCertificateFingerprintFieldName("publicKeyFingerprint")
+        .withEncryptionCertificateFingerprint(encryptionCertificateFingerprint)
+        .withFieldValueEncoding(FieldValueEncoding.HEX)
+        .build();
+```
+
+### Installment APIs for [Financial](https://developer.mastercard.com/documentation/installments-api-fi) and [Non-Financial](https://developer.mastercard.com/documentation/installments-api-non-fi) Institutions <a name="installment-apis-for-financial-and-non-financial-institutions"></a>
+
+```java
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+        .withEncryptionPath("$.calculatorReqData.primaryAccountNumber", "$.calculatorReqData")
+        .withEncryptionPath("$.configReqData.primaryAccountNumber", "$.configReqData")
+        .withEncryptionPath("$.processInstallmentReqData.primaryAccountNumber", "$.processInstallmentReqData")
+        .withEncryptionPath("$.receiveIssuerApprReqData.primaryAccountNumber", "$.receiveIssuerApprReqData")
+        .withEncryptionCertificate(encryptionCertificate)
+        .withOaepPaddingDigestAlgorithm("SHA-256")
+        .withEncryptedValueFieldName("primaryAccountNumber")
+        .withEncryptedKeyFieldName("wrappedKey")
+        .withIvFieldName("iv")
+        .withFieldValueEncoding(FieldValueEncoding.BASE64)
+        .build();
+```
+
+### [Payment Account Management](https://developer.mastercard.com/documentation/payment-account-management) <a name="payment-account-management"></a>
+
+```java
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+        .withEncryptionPath("$.encryptedPayload.encryptedData", "$.encryptedPayload")
+        .withDecryptionPath("$.encryptedPayload", "$.encryptedPayload.encryptedData")
+        .withEncryptionCertificate(encryptionCertificate)
+        .withDecryptionKey(decryptionKey)
+        .withOaepPaddingDigestAlgorithm("SHA-512")
+        .withEncryptedValueFieldName("encryptedData")
+        .withEncryptedKeyFieldName("encryptedKey")
+        .withIvFieldName("iv")
+        .withOaepPaddingDigestAlgorithmFieldName("oaepHashingAlgorithm")
+        .withEncryptionCertificateFingerprintFieldName("publicKeyFingerprint")
+        .withEncryptionCertificateFingerprint(encryptionCertificateFingerprint)
+        .withFieldValueEncoding(FieldValueEncoding.HEX)
+        .build();
+```
+
+### [Payment Account Reference Inquiry](https://developer.mastercard.com/documentation/payment-account-reference) <a name="payment-account-reference-inquiry"></a>
+
+```java
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+        .withEncryptionPath("$.encryptedPayload.encryptedData", "$.encryptedPayload")
+        .withDecryptionPath("$.encryptedPayload", "$.encryptedPayload.encryptedData")
+        .withEncryptionCertificate(encryptionCertificate)
+        .withDecryptionKey(decryptionKey)
+        .withOaepPaddingDigestAlgorithm("SHA-512")
+        .withEncryptedValueFieldName("encryptedData")
+        .withEncryptedKeyFieldName("encryptedKey")
+        .withIvFieldName("iv")
+        .withOaepPaddingDigestAlgorithmFieldName("oaepHashingAlgorithm")
+        .withEncryptionCertificateFingerprintFieldName("publicKeyFingerprint")
+        .withEncryptionCertificateFingerprint(encryptionCertificateFingerprint)
+        .withFieldValueEncoding(FieldValueEncoding.HEX)
+        .build();
+```
+
+### [Mastercard Pay-As-You-Go](https://developer.mastercard.com/documentation/mpqr-paygo) <a name="mastercard-pay-as-you-go"></a>
+
+```java
+TODO
+```
+
+### [Mastercard QR for Merchant Aggregators](https://developer.mastercard.com/documentation/mpqr-transaction-notification-service) <a name="mastercard-qr-for-merchant-aggregators"></a>
+
+```java
+TODO
+```
+
+### [Enable Masterpass QR via Messenger](https://developer.mastercard.com/documentation/mpqr-accept) <a name="enable-masterpass-qr-via-messenger"></a>
+
+```java
+TODO
+```
+
+### [Mastercard Directory Services](https://developer.mastercard.com/documentation/mastercard-directory-services) <a name="mastercard-directory-services"></a>
+
+Not supported yet.
