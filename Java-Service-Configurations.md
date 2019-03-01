@@ -9,7 +9,8 @@
     - [Mastercard Pay-As-You-Go](#mastercard-pay-as-you-go)
     - [Mastercard QR for Merchant Aggregators](#mastercard-qr-for-merchant-aggregators)
     - [Enable Masterpass QR via Messenger](#enable-masterpass-qr-via-messenger)
-  
+    - [Mastercard Directory Services](#mastercard-directory-services)
+
 ## Overview <a name="overview"></a>
 Service configurations for the [Java zero dependency client encryption](https://github.com/Mastercard/client-encryption-java) library.
 
