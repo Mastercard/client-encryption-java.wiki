@@ -8,7 +8,6 @@
     - [Payment Account Reference Inquiry](#payment-account-reference-inquiry)
     - [Mastercard Pay-As-You-Go](#mastercard-pay-as-you-go)
     - [Mastercard QR for Merchant Aggregators](#mastercard-qr-for-merchant-aggregators)
-    - [Enable Masterpass QR via Messenger](#enable-masterpass-qr-via-messenger)
     - [Mastercard Directory Services](#mastercard-directory-services)
 
 ## Overview <a name="overview"></a>
@@ -116,12 +115,6 @@ TODO
 ```
 
 ### [Mastercard QR for Merchant Aggregators](https://developer.mastercard.com/documentation/mpqr-transaction-notification-service) <a name="mastercard-qr-for-merchant-aggregators"></a>
-
-```java
-TODO
-```
-
-### [Enable Masterpass QR via Messenger](https://developer.mastercard.com/documentation/mpqr-accept) <a name="enable-masterpass-qr-via-messenger"></a>
 
 ```java
 TODO
