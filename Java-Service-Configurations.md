@@ -110,11 +110,33 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
 
 ### [Mastercard Pay-As-You-Go](https://developer.mastercard.com/documentation/mpqr-paygo) <a name="mastercard-pay-as-you-go"></a>
 
-Not supported yet.
+```java
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+        .withDecryptionPath("$", "$.items")
+        .withDecryptionKey(decryptionKey)
+        .withOaepPaddingDigestAlgorithm("SHA-512")
+        .withEncryptedValueFieldName("items")
+        .withEncryptedKeyFieldName("encryptedKey")
+        .withIvFieldName("iv")
+        .withOaepPaddingDigestAlgorithmFieldName("oaepHashingAlgorithm")
+        .withFieldValueEncoding(FieldValueEncoding.BASE64)
+        .build();
+```
 
 ### [Mastercard QR for Merchant Aggregators](https://developer.mastercard.com/documentation/mpqr-transaction-notification-service) <a name="mastercard-qr-for-merchant-aggregators"></a>
 
-Not supported yet.
+```java
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+        .withDecryptionPath("$", "$.items")
+        .withDecryptionKey(decryptionKey)
+        .withOaepPaddingDigestAlgorithm("SHA-512")
+        .withEncryptedValueFieldName("items")
+        .withEncryptedKeyFieldName("encryptedKey")
+        .withIvFieldName("iv")
+        .withOaepPaddingDigestAlgorithmFieldName("oaepHashingAlgorithm")
+        .withFieldValueEncoding(FieldValueEncoding.BASE64)
+        .build();
+```
 
 ### [Mastercard Directory Services](https://developer.mastercard.com/documentation/mastercard-directory-services) <a name="mastercard-directory-services"></a>
 
