@@ -155,6 +155,6 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
         .withIvHeaderName("x-iv")
         .withOaepPaddingDigestAlgorithmHeaderName("x-oaep-hashing-algorithm")
         .withEncryptionKeyFingerprintHeaderName("x-public-key-fingerprint")
-        .withFieldValueEncoding(FieldValueEncoding.HEX)
+        .withFieldValueEncoding(FieldValueEncoding.BASE64)
         .build();
 ```
