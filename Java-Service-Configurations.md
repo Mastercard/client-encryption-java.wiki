@@ -140,4 +140,21 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
 
 ### [Mastercard Directory Services](https://developer.mastercard.com/documentation/mastercard-directory-services) <a name="mastercard-directory-services"></a>
 
-Not supported yet.
+```java
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+        .withEncryptionPath("$.mapping", "$.encrypted_payload")
+        .withEncryptionPath("$.search", "$.encrypted_payload")
+        .withEncryptionPath("$.account", "$.encrypted_payload")
+        .withEncryptionPath("$.additional_data", "$.encrypted_payload")
+        .withDecryptionPath("$.encrypted_payload", "$")
+        .withEncryptionCertificate(encryptionCertificate)
+        .withDecryptionKey(decryptionKey)
+        .withOaepPaddingDigestAlgorithm("SHA-256")
+        .withEncryptedValueFieldName("data")
+        .withEncryptedKeyHeaderName("x-encrypted-key")
+        .withIvHeaderName("x-iv")
+        .withOaepPaddingDigestAlgorithmHeaderName("x-oaep-hashing-algorithm")
+        .withEncryptionCertificateFingerprintHeaderName("x-public-key-fingerprint")
+        .withFieldValueEncoding(FieldValueEncoding.HEX)
+        .build();
+```
