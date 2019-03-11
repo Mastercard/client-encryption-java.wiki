@@ -142,10 +142,7 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
 
 ```java
 FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
-        .withEncryptionPath("$.mapping", "$.encrypted_payload")
-        .withEncryptionPath("$.search", "$.encrypted_payload")
-        .withEncryptionPath("$.account", "$.encrypted_payload")
-        .withEncryptionPath("$.additional_data", "$.encrypted_payload")
+        .withEncryptionPath("$", "$.encrypted_payload")
         .withDecryptionPath("$.encrypted_payload", "$")
         .withEncryptionCertificate(encryptionCertificate)
         .withDecryptionKey(decryptionKey)
