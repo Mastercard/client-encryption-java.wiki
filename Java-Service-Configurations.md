@@ -11,7 +11,7 @@
     - [Mastercard Directory Services](#mastercard-directory-services)
 
 ## Overview <a name="overview"></a>
-Service configurations for the [Java zero dependency client encryption](https://github.com/Mastercard/client-encryption-java) library.
+Service configurations for the [Java client encryption](https://github.com/Mastercard/client-encryption-java) library.
 
 ## Configurations <a name="configurations"></a>
 
