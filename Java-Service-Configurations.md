@@ -28,7 +28,7 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
         .withOaepPaddingDigestAlgorithmFieldName("oaepHashingAlgorithm")
         .withEncryptionCertificateFingerprintFieldName("publicKeyFingerprint")
         .withEncryptionCertificateFingerprint(encryptionCertificateFingerprint)
-        .withFieldValueEncoding(FieldLevelEncryptionConfig.FieldValueEncoding.HEX)
+        .withFieldValueEncoding(FieldValueEncoding.HEX)
         .build();
 ```
 
