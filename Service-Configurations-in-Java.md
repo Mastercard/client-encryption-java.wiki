@@ -27,7 +27,6 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
         .withIvFieldName("iv")
         .withOaepPaddingDigestAlgorithmFieldName("oaepHashingAlgorithm")
         .withEncryptionCertificateFingerprintFieldName("publicKeyFingerprint")
-        .withEncryptionCertificateFingerprint(encryptionCertificateFingerprint)
         .withFieldValueEncoding(FieldValueEncoding.HEX)
         .build();
 ```
@@ -48,7 +47,6 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
         .withIvFieldName("iv")
         .withOaepPaddingDigestAlgorithmFieldName("oaepHashingAlgorithm")
         .withEncryptionCertificateFingerprintFieldName("publicKeyFingerprint")
-        .withEncryptionCertificateFingerprint(encryptionCertificateFingerprint)
         .withFieldValueEncoding(FieldValueEncoding.HEX)
         .build();
 ```
@@ -84,7 +82,6 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
         .withIvFieldName("iv")
         .withOaepPaddingDigestAlgorithmFieldName("oaepHashingAlgorithm")
         .withEncryptionCertificateFingerprintFieldName("publicKeyFingerprint")
-        .withEncryptionCertificateFingerprint(encryptionCertificateFingerprint)
         .withFieldValueEncoding(FieldValueEncoding.HEX)
         .build();
 ```
@@ -103,7 +100,6 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
         .withIvFieldName("iv")
         .withOaepPaddingDigestAlgorithmFieldName("oaepHashingAlgorithm")
         .withEncryptionCertificateFingerprintFieldName("publicKeyFingerprint")
-        .withEncryptionCertificateFingerprint(encryptionCertificateFingerprint)
         .withFieldValueEncoding(FieldValueEncoding.HEX)
         .build();
 ```
@@ -152,7 +148,6 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
         .withIvHeaderName("x-iv")
         .withOaepPaddingDigestAlgorithmHeaderName("x-oaep-hashing-algorithm")
         .withEncryptionKeyFingerprintHeaderName("x-public-key-fingerprint")
-        .withEncryptionKeyFingerprint(encryptionKeyFingerprint)
         .withFieldValueEncoding(FieldValueEncoding.BASE64)
         .build();
 ```
