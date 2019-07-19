@@ -35,7 +35,8 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
 
 ```java
 FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
-        .withEncryptionPath("$.cardInfo.encryptedData", "$.cardInfo")
+        .withEncryptionPath("$.cardInfo.encryptedData", "$.cardInfo") // Before version 1.2.9
+        .withEncryptionPath("$.fundingAccountInfo.encryptedPayload.encryptedData", "$.fundingAccountInfo.encryptedPayload")
         .withEncryptionPath("$.encryptedPayload.encryptedData", "$.encryptedPayload")
         .withDecryptionPath("$.tokenDetail", "$.tokenDetail.encryptedData")
         .withDecryptionPath("$.encryptedPayload", "$.encryptedPayload.encryptedData")
