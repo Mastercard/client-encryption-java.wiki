@@ -9,6 +9,8 @@
     - [Mastercard Pay-As-You-Go](#mastercard-pay-as-you-go)
     - [Mastercard QR for Merchant Aggregators](#mastercard-qr-for-merchant-aggregators)
     - [Mastercard Directory Services](#mastercard-directory-services)
+    - [Buyer Payment Agent](#buyer-payment-agent)
+    - [Supplier Payment Agent](#supplier-payment-agent)
 
 ## Overview <a name="overview"></a>
 Predefined service configurations for the [Java client encryption](https://github.com/Mastercard/client-encryption-java) library.
@@ -150,5 +152,39 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
         .withOaepPaddingDigestAlgorithmHeaderName("x-oaep-hashing-algorithm")
         .withEncryptionKeyFingerprintHeaderName("x-public-key-fingerprint")
         .withFieldValueEncoding(FieldValueEncoding.BASE64)
+        .build();
+```
+
+### [Buyer Payment Agent](https://developer.mastercard.com/product/b2b-payments-service) <a name="buyer-payment-agent"></a>
+
+```java
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+        .withEncryptionCertificate(encryptionCertificate) 
+        .withDecryptionKey(decryptionKey) 
+        .withEncryptionPath("$.card", "$.encryptedCard") 
+        .withDecryptionPath("$.encryptedCard", "$.card") 
+        .withOaepPaddingDigestAlgorithm("SHA-256") 
+        .withEncryptedValueFieldName("encryptedValue") 
+        .withEncryptedKeyFieldName("encryptedKey")
+        .withIvFieldName("iv") 
+        .withOaepPaddingDigestAlgorithmFieldName("oaepPaddingDigestAlgorithm")
+        .withEncryptionKeyFingerprintFieldName("publicKeyFingerprint")
+        .withFieldValueEncoding(FieldLevelEncryptionConfig.FieldValueEncoding.BASE64) 
+        .build();
+```
+
+### [Supplier Payment Agent](https://developer.mastercard.com/product/b2b-payments-service) <a name="supplier-payment-agent"></a>
+
+```java
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+        .withDecryptionKey(decryptionKey)
+        .withDecryptionPath("$.encryptedCard", "$.card")
+        .withOaepPaddingDigestAlgorithm("SHA-256")
+        .withEncryptedValueFieldName("encryptedValue")
+        .withEncryptedKeyFieldName("encryptedKey")
+        .withIvFieldName("iv")
+        .withOaepPaddingDigestAlgorithmFieldName("oaepPaddingDigestAlgorithm")
+        .withEncryptionKeyFingerprintFieldName("publicKeyFingerprint")
+        .withFieldValueEncoding(FieldLevelEncryptionConfig.FieldValueEncoding.BASE64)
         .build();
 ```
