@@ -161,7 +161,9 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
 FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withEncryptionCertificate(encryptionCertificate) 
         .withDecryptionKey(decryptionKey) 
-        .withDecryptionPath("$.encryptedSupplierBankAccount", "$.supplierBankAccount") 
+        .withEncryptionPath("$.card", "$.encryptedCard")
+        .withDecryptionPath("$.encryptedCard", "$.card")
+        .withDecryptionPath("$.encryptedSupplierBankAccount", "$.supplierBankAccount")
         .withOaepPaddingDigestAlgorithm("SHA-256") 
         .withEncryptedValueFieldName("encryptedValue") 
         .withEncryptedKeyFieldName("encryptedKey")
@@ -177,6 +179,7 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
 ```java
 FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withDecryptionKey(decryptionKey)
+        .withDecryptionPath("$.encryptedCard", "$.card")
         .withEncryptionPath("$.supplierBankAccount", "$.encryptedSupplierBankAccount")
         .withDecryptionPath("$.encryptedSupplierBankAccount", "$.supplierBankAccount")
         .withOaepPaddingDigestAlgorithm("SHA-256")
