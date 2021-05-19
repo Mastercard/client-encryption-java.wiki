@@ -20,7 +20,7 @@ Predefined service configurations for the [Java client encryption](https://githu
 ### [MDES Token Connect](https://developer.mastercard.com/documentation/mdes-token-connect) <a name="mdes-token-connect"></a>
 
 ```java
-FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withEncryptionPath("$.pushFundingAccount.encryptedPayload.encryptedData", "$.pushFundingAccount.encryptedPayload")
         .withEncryptionCertificate(encryptionCertificate)
         .withOaepPaddingDigestAlgorithm("SHA-512")
@@ -36,7 +36,7 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
 ### [MDES Digital Enablement API](https://developer.mastercard.com/documentation/mdes-digital-enablement-api) <a name="mdes-digital-enablement-api"></a>
 
 ```java
-FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withEncryptionPath("$.cardInfo.encryptedData", "$.cardInfo") // Before version 1.2.9
         .withEncryptionPath("$.fundingAccountInfo.encryptedPayload.encryptedData", "$.fundingAccountInfo.encryptedPayload")
         .withEncryptionPath("$.encryptedPayload.encryptedData", "$.encryptedPayload")
@@ -57,7 +57,7 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
 ### Installment APIs for [Financial](https://developer.mastercard.com/documentation/installments-api-fi) and [Non-Financial](https://developer.mastercard.com/documentation/installments-api-non-fi) Institutions <a name="installment-apis-for-financial-and-non-financial-institutions"></a>
 
 ```java
-FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withEncryptionPath("$.calculatorReqData.primaryAccountNumber", "$.calculatorReqData")
         .withEncryptionPath("$.configReqData.primaryAccountNumber", "$.configReqData")
         .withEncryptionPath("$.processInstallmentReqData.primaryAccountNumber", "$.processInstallmentReqData")
@@ -74,7 +74,7 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
 ### [Payment Account Management](https://developer.mastercard.com/payment-account-management/documentation/) <a name="payment-account-management"></a>
 
 ```java
-FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withEncryptionPath("$.encryptedPayload.encryptedData", "$.encryptedPayload")
         .withDecryptionPath("$.encryptedPayload", "$.encryptedPayload.encryptedData")
         .withEncryptionCertificate(encryptionCertificate)
@@ -92,7 +92,7 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
 ### [Payment Account Reference Inquiry](https://developer.mastercard.com/product/payment-account-reference-inquiry/) <a name="payment-account-reference-inquiry"></a>
 
 ```java
-FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withEncryptionPath("$.encryptedPayload.encryptedData", "$.encryptedPayload")
         .withDecryptionPath("$.encryptedPayload", "$.encryptedPayload.encryptedData")
         .withEncryptionCertificate(encryptionCertificate)
@@ -110,7 +110,7 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
 ### [Mastercard Pay on Demand](https://developer.mastercard.com/product/mastercard-pay-on-demand) <a name="mastercard-pay-on-demand"></a>
 
 ```java
-FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withDecryptionPath("$", "$.items")
         .withDecryptionKey(decryptionKey)
         .withOaepPaddingDigestAlgorithm("SHA-512")
@@ -125,7 +125,7 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
 ### [Mastercard QR for Merchant Aggregators](https://developer.mastercard.com/documentation/mpqr-transaction-notification-service) <a name="mastercard-qr-for-merchant-aggregators"></a>
 
 ```java
-FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withDecryptionPath("$", "$.items")
         .withDecryptionKey(decryptionKey)
         .withOaepPaddingDigestAlgorithm("SHA-512")
@@ -140,7 +140,7 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
 ### [Mastercard Directory Services](https://developer.mastercard.com/documentation/mastercard-directory-services) <a name="mastercard-directory-services"></a>
 
 ```java
-FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withEncryptionPath("$", "$.encrypted_payload")
         .withDecryptionPath("$.encrypted_payload", "$")
         .withEncryptionCertificate(encryptionCertificate)
@@ -158,7 +158,7 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
 ### [Buyer Payment Agent](https://developer.mastercard.com/product/b2b-payments-service) <a name="buyer-payment-agent"></a>
 
 ```java
-FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withEncryptionCertificate(encryptionCertificate) 
         .withDecryptionKey(decryptionKey) 
         .withEncryptionPath("$.card", "$.encryptedCard")
@@ -177,7 +177,7 @@ FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLeve
 ### [Supplier Payment Agent](https://developer.mastercard.com/product/b2b-payments-service) <a name="supplier-payment-agent"></a>
 
 ```java
-FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withDecryptionKey(decryptionKey)
         .withDecryptionPath("$.encryptedCard", "$.card")
         .withEncryptionPath("$.supplierBankAccount", "$.encryptedSupplierBankAccount")
