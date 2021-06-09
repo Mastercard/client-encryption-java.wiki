@@ -19,7 +19,7 @@ Predefined service configurations for the [Java client encryption](https://githu
 ### MDES Token Connect
 
 ```java
-EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withEncryptionPath("$.pushFundingAccount.encryptedPayload.encryptedData", "$.pushFundingAccount.encryptedPayload")
         .withEncryptionCertificate(encryptionCertificate)
         .withOaepPaddingDigestAlgorithm("SHA-512")
@@ -35,7 +35,7 @@ EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptio
 ### MDES Digital Enablement API
 
 ```java
-EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withEncryptionPath("$.cardInfo.encryptedData", "$.cardInfo") // Before version 1.2.9
         .withEncryptionPath("$.fundingAccountInfo.encryptedPayload.encryptedData", "$.fundingAccountInfo.encryptedPayload")
         .withEncryptionPath("$.encryptedPayload.encryptedData", "$.encryptedPayload")
@@ -56,7 +56,7 @@ EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptio
 ### Installment APIs
 
 ```java
-EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withEncryptionPath("$.calculatorReqData.primaryAccountNumber", "$.calculatorReqData")
         .withEncryptionPath("$.configReqData.primaryAccountNumber", "$.configReqData")
         .withEncryptionPath("$.processInstallmentReqData.primaryAccountNumber", "$.processInstallmentReqData")
@@ -73,7 +73,7 @@ EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptio
 ### Payment Account Management
 
 ```java
-EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withEncryptionPath("$.encryptedPayload.encryptedData", "$.encryptedPayload")
         .withDecryptionPath("$.encryptedPayload", "$.encryptedPayload.encryptedData")
         .withEncryptionCertificate(encryptionCertificate)
@@ -91,7 +91,7 @@ EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptio
 ### Payment Account Reference Inquiry
 
 ```java
-EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withEncryptionPath("$.encryptedPayload.encryptedData", "$.encryptedPayload")
         .withDecryptionPath("$.encryptedPayload", "$.encryptedPayload.encryptedData")
         .withEncryptionCertificate(encryptionCertificate)
@@ -109,7 +109,7 @@ EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptio
 ### Mastercard QR for Merchant Aggregators
 
 ```java
-EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withDecryptionPath("$", "$.items")
         .withDecryptionKey(decryptionKey)
         .withOaepPaddingDigestAlgorithm("SHA-512")
@@ -124,7 +124,7 @@ EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptio
 ### Mastercard Directory Services
 
 ```java
-EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withEncryptionPath("$", "$.encrypted_payload")
         .withDecryptionPath("$.encrypted_payload", "$")
         .withEncryptionCertificate(encryptionCertificate)
@@ -142,7 +142,7 @@ EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptio
 ### Buyer Payment Agent
 
 ```java
-EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withEncryptionCertificate(encryptionCertificate) 
         .withDecryptionKey(decryptionKey) 
         .withEncryptionPath("$.card", "$.encryptedCard")
@@ -161,7 +161,7 @@ EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptio
 ### Supplier Payment Agent
 
 ```java
-EncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
+FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withDecryptionKey(decryptionKey)
         .withDecryptionPath("$.encryptedCard", "$.card")
         .withEncryptionPath("$.supplierBankAccount", "$.encryptedSupplierBankAccount")
