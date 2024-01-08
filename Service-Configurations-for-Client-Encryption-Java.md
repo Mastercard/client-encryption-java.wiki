@@ -17,7 +17,7 @@ Predefined service configurations for the [Java client encryption](https://githu
 ## Configurations <a name="configurations"></a>
 
 ### MDES Token Connect
-
+The following configuration applies to the endpoint POST /connect/{maj}/pushAccount
 ```java
 FieldLevelEncryptionConfig config = FieldLevelEncryptionConfigBuilder.aFieldLevelEncryptionConfig()
         .withEncryptionPath("$.pushFundingAccount.encryptedPayload.encryptedData", "$.pushFundingAccount.encryptedPayload")
